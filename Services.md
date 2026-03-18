@@ -35,7 +35,7 @@ flowchart LR
     govukpay-->|redirects successful payments to|ds-request-service-record
     mod-copying-->|creates second payments with|ds-request-service-record
     boiv-->|loads files from|s3-ramsr
-    ds-frontend & ds-catalogue & ds-service-status-->|requires CSS and JS from|ds-frontend-enrichment
+    ds-frontend & ds-catalogue & ds-service-status & ds-forms & ds-sitemap-search-->|requires CSS and JS from|ds-frontend-enrichment
     ds-catalogue & discovery-->|requires content from|doapi
     ds-sitemap-search-->|scans sitemap of|ds-frontend & ds-request-service-record & ds-forms
     ds-feedback
