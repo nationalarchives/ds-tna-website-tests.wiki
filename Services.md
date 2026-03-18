@@ -1,12 +1,3 @@
-## Key
-
-```mermaid
-flowchart LR
-    Service
-    a[(Storage)]
-    b{{Service/resource out of scope for tests}}
-```
-
 ## Services
 
 ```mermaid
@@ -54,4 +45,13 @@ flowchart LR
     click ds-wagtail "https://github.com/nationalarchives/ds-wagtail"
     click wa-frontend "https://github.com/nationalarchives/wa-frontend"
     click ds-request-service-record "https://github.com/nationalarchives/ds-request-service-record"
+```
+
+## Key
+
+```mermaid
+flowchart LR
+    Service
+    a[(Storage)]
+    b{{Service/resource out of scope for tests}}
 ```
