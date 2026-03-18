@@ -31,7 +31,7 @@ flowchart LR
     ds-request-service-record-->|adds files to|s3-ramsr
     ds-request-service-record-->|sends an email to Dynamics with|aws-ses
     ds-request-service-record-->|requires countries list and delivery cost|rcapi
-    ds-request-service-record-->|creates payments with|govukpay
+    ds-request-service-record<-->|payments|govukpay
     ds-request-service-record<-->|second payments|mod-copying
     boiv-->|loads files from|s3-ramsr
     ds-frontend & ds-catalogue & ds-service-status-->|requires CSS and JS from|ds-frontend-enrichment
