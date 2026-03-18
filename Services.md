@@ -10,6 +10,11 @@ flowchart LR
 ## Services
 
 ```mermaid
+---
+config:
+  flowchart:
+    curve: linear
+---
 flowchart LR
     aws-ses{{AWS SES}}
     s3-ramsr[(S3)]
