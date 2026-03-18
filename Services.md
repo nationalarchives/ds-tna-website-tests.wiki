@@ -12,7 +12,6 @@ flowchart LR
 ```mermaid
 flowchart LR
     aws-ses{{AWS SES}}
-    dynamics-email{{Microsoft Dynamics email inbox}}
     s3-ramsr[(S3)]
     doapi{{Delivery options API}}
     boiv[Back-office Image Viewer]
