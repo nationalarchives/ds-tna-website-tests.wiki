@@ -39,7 +39,8 @@ flowchart LR
     ds-catalogue & discovery-->|requires content from|doapi
     ds-sitemap-search-->|scans sitemap of|ds-frontend & ds-request-service-record & ds-forms
     ds-feedback
-    ds-hospital-records
+    ds-frontend & ds-hospital-records-->|links to|discovery
+    ds-frontend & ds-hospital-records-->|links to|ds-catalogue
     ds-service-status
 
     click ds-frontend-enrichment "https://github.com/nationalarchives/ds-frontend-enrichment"
