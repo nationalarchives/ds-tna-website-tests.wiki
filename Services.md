@@ -14,30 +14,22 @@ flowchart LR
     aws-ses{{AWS SES}}
     s3-ramsr[(S3)]
     doapi{{Delivery options API}}
-    boiv[Back-office Image Viewer]
+    boiv[Back-office image viewer]
     rosetta{{Rosetta}}
     discovery[Discovery]
     mod-copying[MOD Copying app]
     rcapi{{Record Copying API}}
 
-    ds-frontend-->|requires content from|ds-wagtail
-    ds-catalogue-->|requires content from|ds-wagtail
-    wa-frontend-->|requires content from|ds-wagtail
-    ds-wagtail-->|requires record details from|rosetta
-    ds-catalogue-->|requires record details from|rosetta
+    ds-frontend & ds-catalogue & wa-frontend-->|requires content from|ds-wagtail
+    ds-wagtail & ds-catalogue-->|requires record details from|rosetta
     ds-request-service-record-->|adds files to|s3-ramsr
     ds-request-service-record-->|sends an email to Dynamics with|aws-ses
     ds-request-service-record-->|requires countries list and delivery cost|rcapi
-    ds-request-service-record-->|sends response for completed second payments|mod-copying
-    mod-copying-->|sends request to create second payments|ds-request-service-record
+    ds-request-service-record<-->|second payments|mod-copying
     boiv-->|loads files from|s3-ramsr
-    ds-frontend-->|requires CSS and JS from|ds-frontend-enrichment
-    ds-catalogue-->|requires CSS and JS from|ds-frontend-enrichment
-    ds-catalogue-->|requires content from|doapi
-    discovery-->|requires content from|doapi
-    ds-sitemap-search-->|scans sitemap of|ds-frontend
-    ds-sitemap-search-->|scans sitemap of|ds-request-service-record
-    ds-sitemap-search-->|scans sitemap of|ds-forms
+    ds-frontend & ds-catalogue & ds-service-status-->|requires CSS and JS from|ds-frontend-enrichment
+    ds-catalogue & discovery-->|requires content from|doapi
+    ds-sitemap-search-->|scans sitemap of|ds-frontend & ds-request-service-record & ds-forms
     ds-feedback
     ds-hospital-records
     ds-service-status
