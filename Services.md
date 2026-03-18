@@ -1,5 +1,5 @@
 ```mermaid
-flowchart TD
+flowchart LR
     dynamics-email[\Microsoft Dynamics email inbox/]
     S3-RAMSR[(S3)]
     doapi[Delivery options API]
@@ -17,6 +17,11 @@ flowchart TD
     ds-catalogue-->|requires CSS and JS from|ds-frontend-enrichment
     ds-catalogue-->|requires content from|doapi
     Discovery-->|requires content from|doapi
+    ds-sitemap-search
+    ds-feedback
+    ds-forms
+    ds-hospital-records
+    ds-service-status
 
     click ds-frontend-enrichment "https://github.com/nationalarchives/ds-frontend-enrichment"
     click ds-frontend "https://github.com/nationalarchives/ds-frontend"
