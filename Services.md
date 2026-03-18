@@ -4,7 +4,7 @@
 flowchart LR
     Service
     a[(Storage)]
-    b{{"External service/resource (out of scope for tests)"}}
+    b{{Service/resource out of scope for tests}}
 ```
 
 ## Services
@@ -21,7 +21,7 @@ flowchart LR
     doapi{{Delivery options API}}
     boiv[Back-office image viewer]
     rosetta{{Rosetta}}
-    discovery[Discovery]
+    discovery{{Discovery}}
     mod-copying[MoD copying app]
     rcapi{{Record copying API}}
     govukpay{{GOV.UK Pay}}
