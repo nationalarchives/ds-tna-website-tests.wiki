@@ -13,7 +13,7 @@ flowchart LR
 ---
 config:
   flowchart:
-    curve: linear
+    curve: monotoneY
 ---
 flowchart LR
     aws-ses{{AWS SES}}
