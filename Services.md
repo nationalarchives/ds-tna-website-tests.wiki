@@ -11,6 +11,7 @@ flowchart LR
 
 ```mermaid
 flowchart LR
+    aws-ses{{AWS SES}}
     dynamics-email{{Microsoft Dynamics email inbox}}
     s3-ramsr[(S3)]
     doapi{{Delivery options API}}
@@ -24,7 +25,7 @@ flowchart LR
     ds-wagtail-->|requires record details from|rosetta
     ds-catalogue-->|requires record details from|rosetta
     ds-request-service-record-->|adds files to|s3-ramsr
-    ds-request-service-record-->|posts requests to|dynamics-email
+    ds-request-service-record-->|sends an email to Dynmaics with|aws-ses
     beot-->|loads files from|s3-ramsr
     ds-frontend-->|requires CSS and JS from|ds-frontend-enrichment
     ds-catalogue-->|requires CSS and JS from|ds-frontend-enrichment
