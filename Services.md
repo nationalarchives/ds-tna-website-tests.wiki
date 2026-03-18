@@ -1,22 +1,35 @@
+## Key
+
 ```mermaid
 flowchart LR
-    dynamics-email[\Microsoft Dynamics email inbox/]
-    S3-RAMSR[(S3)]
-    doapi[Delivery options API]
+    Service
+    a[(Storage)]
+    b{{"External service/resource (out of scope for tests)"}}
+```
+
+## Services
+
+```mermaid
+flowchart LR
+    dynamics-email{{Microsoft Dynamics email inbox}}
+    s3-ramsr[(S3)]
+    doapi{{Delivery options API}}
     beot[Backend office tool]
+    rosetta{{Rosetta}}
+    discovery[Discovery]
 
     ds-frontend-->|requires content from|ds-wagtail
     ds-catalogue-->|requires content from|ds-wagtail
     wa-frontend-->|requires content from|ds-wagtail
-    ds-wagtail-->|requires record details from|Rosetta
-    ds-catalogue-->|requires record details from|Rosetta
-    ds-request-service-record-->|adds files to|S3-RAMSR
+    ds-wagtail-->|requires record details from|rosetta
+    ds-catalogue-->|requires record details from|rosetta
+    ds-request-service-record-->|adds files to|s3-ramsr
     ds-request-service-record-->|posts requests to|dynamics-email
-    beot-->|loads files from|S3-RAMSR
+    beot-->|loads files from|s3-ramsr
     ds-frontend-->|requires CSS and JS from|ds-frontend-enrichment
     ds-catalogue-->|requires CSS and JS from|ds-frontend-enrichment
     ds-catalogue-->|requires content from|doapi
-    Discovery-->|requires content from|doapi
+    discovery-->|requires content from|doapi
     ds-sitemap-search-->|scans sitemap of|ds-frontend
     ds-sitemap-search-->|scans sitemap of|ds-request-service-record
     ds-sitemap-search-->|scans sitemap of|ds-forms
