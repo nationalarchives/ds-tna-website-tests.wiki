@@ -17,8 +17,8 @@ flowchart LR
     boiv[Back-office image viewer]
     rosetta{{Rosetta}}
     discovery[Discovery]
-    mod-copying[MOD Copying app]
-    rcapi{{Record Copying API}}
+    mod-copying[MoD copying app]
+    rcapi{{Record copying API}}
 
     ds-frontend & ds-catalogue & wa-frontend-->|requires content from|ds-wagtail
     ds-wagtail & ds-catalogue-->|requires record details from|rosetta
